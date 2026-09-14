@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface-base: #0a0e14;
+  --surface-raised: #0d1220;
+  --surface-overlay: #131a2b;
+  --content-primary: #f5f6f9;
+  --content-secondary: #98a2b8;
+  --content-tertiary: #6c7793;
+  --edge: rgba(152, 162, 184, 0.16);
+  --edge-strong: rgba(152, 162, 184, 0.32);
+}
+
+:root.light {
+  --surface-base: #f7f7fb;
+  --surface-raised: #ffffff;
+  --surface-overlay: #eef0f6;
+  --content-primary: #121623;
+  --content-secondary: #4b5468;
+  --content-tertiary: #6c7793;
+  --edge: rgba(18, 22, 35, 0.1);
+  --edge-strong: rgba(18, 22, 35, 0.18);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    @apply bg-surface-base text-content-primary font-sans antialiased transition-colors duration-300;
+  }
+
+  ::selection {
+    @apply bg-signal-violet/30 text-content-primary;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-signal-blue ring-offset-2 ring-offset-surface-base rounded-sm;
+  }
+}
+
+@layer components {
+  .section-shell {
+    @apply mx-auto w-full max-w-6xl px-6 sm:px-8 lg:px-10;
+  }
+
+  .kicker {
+    @apply font-mono text-[13px] tracking-tight text-signal-teal;
+  }
+
+  .h2 {
+    @apply font-display text-3xl sm:text-4xl text-content-primary;
+  }
+
+  .card {
+    @apply rounded-xl border border-edge bg-surface-raised;
+  }
+
+  .tag {
+    @apply font-mono text-[12px] px-2 py-1 rounded-md border border-edge text-content-secondary bg-surface-overlay;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-lg bg-signal-violet px-5 py-3 text-sm font-medium text-white
+      transition-colors hover:bg-signal-violet/85;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-lg border border-edge-strong px-5 py-3 text-sm font-medium text-content-primary
+      transition-colors hover:border-signal-teal/60 hover:bg-surface-overlay;
+  }
+
+  .link-underline {
+    @apply underline decoration-edge-strong decoration-1 underline-offset-4 transition-colors hover:decoration-signal-teal hover:text-content-primary;
+  }
+}
