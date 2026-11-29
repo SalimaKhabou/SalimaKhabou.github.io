@@ -3,12 +3,12 @@
 export const site = {
   name: "Salima Khabou",
   role: "Software Engineering Student",
-  focus: "Software Engineering · AI · Cloud",
+  focus: "Cloud / DevOps · AI / ML",
   location: "Tunis, Tunisia",
-  school: "Faculty of Sciences of Tunis (FST) — University of Tunis El Manar",
+  school: "Faculty of Sciences of Tunis (FST)",
   intro:
-    "I build intelligent and scalable software solutions at the intersection of software engineering, artificial intelligence, and cloud technologies.",
-  seeking: "Currently seeking a PFE internship starting February 2027.",
+    "Final-year software engineering student with a strong interest in AI and solid foundations in backend development and cloud infrastructure. I turn ideas into complete, reliable systems.",
+  seeking: "Seeking a PFE internship · starting February 2027",
   email: "salimakhabou@gmail.com",
   github: "https://github.com/SalimaKhabou",
   linkedin: "https://www.linkedin.com/in/salima-khabou-2ab81526b/",
@@ -16,6 +16,12 @@ export const site = {
   // makes this link work both locally and under the GitHub Pages subpath.
   cvFileName: "Salima-Khabou-CV.pdf",
 };
+
+export const heroStats = [
+  { value: "3", label: "internships" },
+  { value: "150", label: "members led" },
+  { value: "AWS", label: "Certified" },
+];
 
 export const navLinks = [
   { label: "About", href: "#about" },

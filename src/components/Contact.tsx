@@ -2,34 +2,18 @@ import { Mail, Github, Linkedin, ArrowUpRight } from "lucide-react";
 import { site } from "../data/site";
 
 const links = [
-  {
-    label: "Email",
-    value: site.email,
-    href: `mailto:${site.email}`,
-    icon: Mail,
-  },
-  {
-    label: "LinkedIn",
-    value: "salima-khabou",
-    href: site.linkedin,
-    icon: Linkedin,
-  },
-  {
-    label: "GitHub",
-    value: "SalimaKhabou",
-    href: site.github,
-    icon: Github,
-  },
+  { label: "Email", value: site.email, href: `mailto:${site.email}`, icon: Mail },
+  { label: "LinkedIn", value: "salima-khabou", href: site.linkedin, icon: Linkedin },
+  { label: "GitHub", value: "SalimaKhabou", href: site.github, icon: Github },
 ];
 
 export function Contact() {
   return (
-    <section id="contact" className="section-shell py-20 sm:py-28">
+    <section id="contact" className="section-shell py-16 sm:py-24">
       <div className="card overflow-hidden px-6 py-14 text-center sm:px-14">
         <p className="kicker justify-center">Contact</p>
         <h2 className="h2 mx-auto mt-3 max-w-xl">
-          I'm currently looking for a PFE internship starting February 2027 and
-          would be happy to connect.
+          Looking for a PFE internship starting February 2027 — let's talk.
         </h2>
 
         <div className="mx-auto mt-10 grid max-w-2xl gap-4 sm:grid-cols-3">
@@ -43,11 +27,11 @@ export function Contact() {
             >
               <Icon size={20} className="text-signal-teal" />
               <span className="text-sm font-medium text-content-primary">{label}</span>
-              <span className="flex items-center gap-1 text-[13px] text-content-secondary">
+              <span className="flex max-w-full items-center gap-1 break-all text-[13px] text-content-secondary">
                 {value}
                 <ArrowUpRight
                   size={12}
-                  className="opacity-0 transition-opacity group-hover:opacity-100"
+                  className="flex-shrink-0 opacity-0 transition-opacity group-hover:opacity-100"
                 />
               </span>
             </a>

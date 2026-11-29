@@ -1,41 +1,74 @@
+import { useState } from "react";
 import { Github, ExternalLink } from "lucide-react";
 import { projects } from "../data/projects";
-import type { Project } from "../data/types";
+import type { ProjectDomain } from "../data/types";
 
-const domainStyles: Record<Project["domain"], { label: string; color: string }> = {
+type Filter = "all" | ProjectDomain;
+
+const domains: Record<ProjectDomain, { label: string; color: string }> = {
+  cloud: { label: "Cloud & DevOps", color: "text-signal-amber" },
   ai: { label: "AI / ML", color: "text-signal-teal" },
-  web: { label: "Full-Stack", color: "text-signal-violet" },
-  data: { label: "Data", color: "text-signal-blue" },
+  backend: { label: "Backend", color: "text-signal-violet" },
+  fullstack: { label: "Full-Stack", color: "text-signal-violet" },
+  data: { label: "Data & BI", color: "text-signal-blue" },
 };
 
+const filters: { id: Filter; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "cloud", label: "Cloud & DevOps" },
+  { id: "backend", label: "Backend" },
+  { id: "fullstack", label: "Full-Stack" },
+  { id: "ai", label: "AI / ML" },
+  { id: "data", label: "Data & BI" },
+];
 export function Projects() {
+  const [filter, setFilter] = useState<Filter>("all");
+  const visible = projects.filter((p) => filter === "all" || p.domain === filter);
+
   return (
-    <section id="projects" className="section-shell py-20 sm:py-28">
-      <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
-        <div className="max-w-xl">
-          <p className="kicker">Featured Projects</p>
-          <h2 className="h2 mt-3">Ideas taken through to working software.</h2>
-        </div>
-        <p className="max-w-xs text-sm text-content-secondary">
-          A selection of academic and independent projects — not every exercise,
-          just the ones worth showing.
-        </p>
+    <section id="projects" className="section-shell py-16 sm:py-24">
+      <div className="mb-8 max-w-xl">
+        <p className="kicker">Projects</p>
+        <h2 className="h2 mt-3">Ideas taken through to working software.</h2>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p) => {
-          const domain = domainStyles[p.domain];
+      <div className="mb-10 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+        {filters.map((f) => (
+          <button
+            key={f.id}
+            role="tab"
+            aria-selected={filter === f.id}
+            onClick={() => setFilter(f.id)}
+            className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
+              filter === f.id
+                ? "border-signal-teal/60 bg-signal-teal/10 text-content-primary"
+                : "border-edge text-content-secondary hover:border-edge-strong hover:text-content-primary"
+            }`}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid gap-5 md:grid-cols-2">
+        {visible.map((p) => {
+          const domain = domains[p.domain];
+          const wide = p.featured && filter === "all" && p === projects[0];
           return (
             <article
               key={p.name}
-              className="card flex h-full flex-col p-6 transition-colors hover:border-edge-strong"
+              className={`card flex h-full flex-col p-6 transition-colors hover:border-edge-strong sm:p-7 ${
+                wide ? "md:col-span-2" : ""
+              }`}
             >
               <span className={`font-mono text-[12px] ${domain.color}`}>{domain.label}</span>
 
-              <h3 className="mt-3 font-display text-xl text-content-primary">{p.name}</h3>
+              <h3 className="mt-3 font-display text-xl text-content-primary sm:text-2xl">
+                {p.name}
+              </h3>
               <p className="mt-1 text-sm text-content-tertiary">{p.tagline}</p>
 
-              <p className="mt-4 flex-1 text-[14px] leading-relaxed text-content-secondary">
+              <p className="mt-4 flex-1 text-[15px] leading-relaxed text-content-secondary">
                 {p.description}
               </p>
 

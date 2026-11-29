@@ -1,8 +1,3 @@
-export interface ExperienceDetail {
-  label: string;
-  items: string[];
-}
-
 export interface Experience {
   company: string;
   role: string;
@@ -11,8 +6,9 @@ export interface Experience {
   summary: string;
   bullets: string[];
   stack: string[];
-  details?: ExperienceDetail[];
 }
+
+export type ProjectDomain = "cloud" | "ai" | "backend" | "data" | "fullstack";
 
 export interface Project {
   name: string;
@@ -22,7 +18,8 @@ export interface Project {
   highlight?: string;
   github?: string;
   demo?: string;
-  domain: "ai" | "web" | "data";
+  domain: ProjectDomain;
+  featured?: boolean;
 }
 
 export interface SkillGroup {
@@ -33,8 +30,22 @@ export interface SkillGroup {
 export interface Certification {
   name: string;
   provider: string;
-  year: string;
   url?: string;
+}
+
+export interface Language {
+  name: string;
+  level: string;
+}
+
+export interface Activity {
+  role: string;
+  organization: string;
+  period: string;
+  description: string;
+  stat?: { value: string; label: string };
+  tags: string[];
+  photos?: string[];
 }
 
 export interface LeadershipEvent {
