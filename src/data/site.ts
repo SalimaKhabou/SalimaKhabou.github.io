@@ -8,7 +8,7 @@ export const site = {
   school: "Faculty of Sciences of Tunis (FST)",
   intro:
     "Final-year software engineering student with a strong interest in AI and solid foundations in backend development and cloud infrastructure. I turn ideas into complete, reliable systems.",
-  seeking: "Seeking a PFE internship · starting February 2027",
+  seeking: "Seeking an end‐of‐studies internship (PFE) · starting February 2027",
   email: "salimakhabou@gmail.com",
   github: "https://github.com/SalimaKhabou",
   linkedin: "https://www.linkedin.com/in/salima-khabou-2ab81526b/",
